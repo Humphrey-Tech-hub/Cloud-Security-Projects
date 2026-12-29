@@ -1,0 +1,188 @@
+---
+Metadata:
+  AWSToolsMetrics:
+    IaC_Generator: "arn:aws:cloudformation:us-east-1:205930604273:generatedTemplate/bcecc0c4-ed40-433c-aa7d-18707a29c402"
+Resources:
+  EC2RouteTableTd:
+    UpdateReplacePolicy: "Delete"
+    Type: "AWS::EC2::RouteTable"
+    DeletionPolicy: "Delete"
+    Properties:
+      VpcId: "vpc-0601279734c6658a7"
+      Tags:
+      - Value: "Public-rt"
+        Key: "Name"
+  Route53ResolverResolverRuleAssociation:
+    UpdateReplacePolicy: "Delete"
+    Type: "AWS::Route53Resolver::ResolverRuleAssociation"
+    DeletionPolicy: "Delete"
+    Properties:
+      VPCId: "vpc-0601279734c6658a7"
+      ResolverRuleId: "rslvr-autodefined-rr-internet-resolver"
+      Name: "System Rule Association"
+  EC2VPCGatewayAttachmentIGW:
+    UpdateReplacePolicy: "Delete"
+    Type: "AWS::EC2::VPCGatewayAttachment"
+    DeletionPolicy: "Delete"
+    Properties:
+      InternetGatewayId: "igw-0f68c7b04b84c02eb"
+      VpcId: "vpc-0601279734c6658a7"
+  EC2RouteOS:
+    UpdateReplacePolicy: "Delete"
+    Type: "AWS::EC2::Route"
+    DeletionPolicy: "Delete"
+    Properties:
+      RouteTableId: "rtb-069d8ffd73c1e5a04"
+      DestinationCidrBlock: "10.10.0.0/16"
+      GatewayId: "local"
+      VpcEndpointId: "local"
+  EC2Subnet:
+    UpdateReplacePolicy: "Delete"
+    Type: "AWS::EC2::Subnet"
+    DeletionPolicy: "Delete"
+    Properties:
+      MapPublicIpOnLaunch: false
+      EnableDns64: false
+      VpcId: "vpc-0601279734c6658a7"
+      AvailabilityZoneId: "use1-az1"
+      PrivateDnsNameOptionsOnLaunch:
+        EnableResourceNameDnsARecord: false
+        HostnameType: "ip-name"
+        EnableResourceNameDnsAAAARecord: false
+      AvailabilityZone: "us-east-1a"
+      CidrBlock: "10.10.0.0/24"
+      Ipv6Native: false
+      Tags:
+      - Value: "Public_Subnet"
+        Key: "Name"
+  EC2DHCPOptions:
+    UpdateReplacePolicy: "Delete"
+    Type: "AWS::EC2::DHCPOptions"
+    DeletionPolicy: "Delete"
+    Properties:
+      DomainName: "ec2.internal"
+      DomainNameServers:
+      - "AmazonProvidedDNS"
+      Tags: []
+  EC2Route:
+    UpdateReplacePolicy: "Delete"
+    Type: "AWS::EC2::Route"
+    DeletionPolicy: "Delete"
+    Properties:
+      RouteTableId: "rtb-01a4d7e199ebb9ce9"
+      DestinationCidrBlock: "10.10.0.0/16"
+      GatewayId: "local"
+      VpcEndpointId: "local"
+  EC2SecurityGroup:
+    UpdateReplacePolicy: "Delete"
+    Type: "AWS::EC2::SecurityGroup"
+    DeletionPolicy: "Delete"
+    Properties:
+      GroupDescription: "default VPC security group"
+      GroupName: "default"
+      VpcId: "vpc-0601279734c6658a7"
+      SecurityGroupIngress:
+      - SourceSecurityGroupId: "sg-0fe10ffc21e82e276"
+        IpProtocol: "-1"
+        SourceSecurityGroupOwnerId: "205930604273"
+      SecurityGroupEgress:
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "-1"
+  EC2SubnetNetworkAclAssociation:
+    UpdateReplacePolicy: "Delete"
+    Type: "AWS::EC2::SubnetNetworkAclAssociation"
+    DeletionPolicy: "Delete"
+    Properties:
+      NetworkAclId: "acl-0253d9a036fc0096e"
+      SubnetId: "subnet-09bd53de4ba11d6e0"
+  EC2SubnetNetworkAclAssociationTU:
+    UpdateReplacePolicy: "Delete"
+    Type: "AWS::EC2::SubnetNetworkAclAssociation"
+    DeletionPolicy: "Delete"
+    Properties:
+      NetworkAclId: "acl-0253d9a036fc0096e"
+      SubnetId: "subnet-0b7dae7114f0d2747"
+  EC2VPCCidrBlock:
+    UpdateReplacePolicy: "Delete"
+    Type: "AWS::EC2::VPCCidrBlock"
+    DeletionPolicy: "Delete"
+    Properties:
+      VpcId: "vpc-0601279734c6658a7"
+      CidrBlock: "10.10.0.0/16"
+  EC2VPC:
+    UpdateReplacePolicy: "Delete"
+    Type: "AWS::EC2::VPC"
+    DeletionPolicy: "Delete"
+    Properties:
+      CidrBlock: "10.10.0.0/16"
+      EnableDnsSupport: true
+      InstanceTenancy: "default"
+      EnableDnsHostnames: false
+      Tags:
+      - Value: "my-vpc-hum"
+        Key: "Name"
+  EC2VPCDHCPOptionsAssociation:
+    UpdateReplacePolicy: "Delete"
+    Type: "AWS::EC2::VPCDHCPOptionsAssociation"
+    DeletionPolicy: "Delete"
+    Properties:
+      VpcId: "vpc-0601279734c6658a7"
+      DhcpOptionsId: "dopt-08586871f71d83483"
+  EC2RouteTable:
+    UpdateReplacePolicy: "Delete"
+    Type: "AWS::EC2::RouteTable"
+    DeletionPolicy: "Delete"
+    Properties:
+      VpcId: "vpc-0601279734c6658a7"
+      Tags:
+      - Value: "Private-rt"
+        Key: "Name"
+  EC2InternetGateway:
+    UpdateReplacePolicy: "Delete"
+    Type: "AWS::EC2::InternetGateway"
+    DeletionPolicy: "Delete"
+    Properties:
+      Tags:
+      - Value: "my-igw"
+        Key: "Name"
+  EC2SubnetIr:
+    UpdateReplacePolicy: "Delete"
+    Type: "AWS::EC2::Subnet"
+    DeletionPolicy: "Delete"
+    Properties:
+      MapPublicIpOnLaunch: false
+      EnableDns64: false
+      VpcId: "vpc-0601279734c6658a7"
+      AvailabilityZoneId: "use1-az1"
+      PrivateDnsNameOptionsOnLaunch:
+        EnableResourceNameDnsARecord: false
+        HostnameType: "ip-name"
+        EnableResourceNameDnsAAAARecord: false
+      AvailabilityZone: "us-east-1a"
+      CidrBlock: "10.10.10.0/24"
+      Ipv6Native: false
+      Tags:
+      - Value: "Private_Subnet"
+        Key: "Name"
+  EC2SubnetRouteTableAssociation:
+    UpdateReplacePolicy: "Delete"
+    Type: "AWS::EC2::SubnetRouteTableAssociation"
+    DeletionPolicy: "Delete"
+    Properties:
+      RouteTableId: "rtb-01a4d7e199ebb9ce9"
+      SubnetId: "subnet-0b7dae7114f0d2747"
+  EC2NetworkAcl:
+    UpdateReplacePolicy: "Delete"
+    Type: "AWS::EC2::NetworkAcl"
+    DeletionPolicy: "Delete"
+    Properties:
+      VpcId: "vpc-0601279734c6658a7"
+      Tags: []
+  EC2RouteDS:
+    UpdateReplacePolicy: "Delete"
+    Type: "AWS::EC2::Route"
+    DeletionPolicy: "Delete"
+    Properties:
+      GatewayId: "igw-0f68c7b04b84c02eb"
+      RouteTableId: "rtb-069d8ffd73c1e5a04"
+      DestinationCidrBlock: "0.0.0.0/0"
