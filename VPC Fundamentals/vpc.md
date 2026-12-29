@@ -36,3 +36,7 @@ https://lucid.app/lucidchart/76613197-a5fe-4ead-a513-7e675f4684d7/edit?viewport_
    - Application server: access only from the web server's security group on the required application port.
      
 _Do not expose SSH or application ports to 0.0.0.0/0._
+
+<img width="2062" height="515" alt="image" src="https://github.com/user-attachments/assets/e4e9f437-7351-4801-a91d-607033f2ec38" />
+
+
