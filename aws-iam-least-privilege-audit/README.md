@@ -47,6 +47,7 @@ Policy Allows reading my-s3-bucket objects.
 
 ## Risky Permissions
 <img width="759" height="298" alt="image" src="https://github.com/user-attachments/assets/1190f90c-82dd-40c3-9876-fda5e9bdec2c" />
+
     While evaluation such policies your finds should cover:
         1. Why is Resource: "*" significant?
         2. What risks do iam:*, ec2:* and s3:* create?
@@ -55,10 +56,17 @@ Policy Allows reading my-s3-bucket objects.
         5. How would you reduce the permissions?
         6. What tools or AWS features would you use to verify the reduction?
 
-        An overly broad IAM permissions may enable an identity to modify security controls, change permissions or interact with sensitive resources. The exact attack path depends on the permitted actions, resource conditions, trust relationships and the rest of the environment.
 
+## Permissions Analysis
+Create an IAM Role and attached an S3 Read only permission policy
+<img width="1658" height="580" alt="image" src="https://github.com/user-attachments/assets/76fca6d7-8666-4d6c-ba3b-a407ac67a13e" />
 
-Results and evidence
-Excessive-permission analysis
-Remediation recommendations
-Lessons learned
+Testing Actions:
+    ListAllMyBuckets
+    ListBucket
+
+<img width="1640" height="564" alt="image" src="https://github.com/user-attachments/assets/7d01e7f9-59b1-4970-b670-fad6c6f1db97" />
+
+## Remediation recommendations
+An overly broad IAM permissions may enable an identity to modify security controls, change permissions or interact with sensitive resources. The exact attack path depends on the permitted actions, resource conditions, trust relationships and the rest of the environment.
+_**ALWAYS STRIVE TO MAINTAIN LEAST PRIVILEGE ACCESS ACROSS YOUR AWS/CLOUD ENVIROMENT.**_
