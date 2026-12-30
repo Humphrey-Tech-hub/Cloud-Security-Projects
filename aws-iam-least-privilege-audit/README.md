@@ -25,12 +25,24 @@ AWS Permission Evaluation
     
     Your task is to create a policy, simulate permissions and prove that access is restricted.
 
+## The restricted S3 policy
+_**policies/s3-read-only-policy.json**___
+## Policy simulator
+    In IAM:
+        1. Open the policy you created.
+        2. Use the IAM Policy Simulator to test the S3 policy permissions.
+        3. Select S3 actions.
+        4. Test these actions against the resource ARN shown.
+    Analyse the policy
+        Look at the policy and answer:
+            - Is the Action restricted?
+            - Is the Resource restricted?
+            - Does it contain *?
+            - Could another policy grant more access?
+            - Could the bucket's resource policy change the effective access?
+            - Is the policy granting object access but not bucket listing?
+            - What would happen if this policy were attached to an administrator?
 
-
-
-IAM concepts covered
-The restricted S3 policy
-Policy simulator test cases
 Results and evidence
 Excessive-permission analysis
 Remediation recommendations
