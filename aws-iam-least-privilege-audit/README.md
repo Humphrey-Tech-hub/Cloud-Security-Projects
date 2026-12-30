@@ -26,7 +26,9 @@ AWS Permission Evaluation
     Your task is to create a policy, simulate permissions and prove that access is restricted.
 
 ## The restricted S3 policy
-_**policies/s3-read-only-policy.json**___
+_**policies/s3-read-only-policy.json**_
+Policy Allows reading my-s3-bucket objects.
+
 ## Policy simulator
     In IAM:
         1. Open the policy you created.
@@ -42,6 +44,19 @@ _**policies/s3-read-only-policy.json**___
             - Could the bucket's resource policy change the effective access?
             - Is the policy granting object access but not bucket listing?
             - What would happen if this policy were attached to an administrator?
+
+## Risky Permissions
+<img width="759" height="298" alt="image" src="https://github.com/user-attachments/assets/1190f90c-82dd-40c3-9876-fda5e9bdec2c" />
+    While evaluation such policies your finds should cover:
+        1. Why is Resource: "*" significant?
+        2. What risks do iam:*, ec2:* and s3:* create?
+        3. Why could unrestricted IAM permissions be especially dangerous?
+        4. What principle has been violated?
+        5. How would you reduce the permissions?
+        6. What tools or AWS features would you use to verify the reduction?
+
+        An overly broad IAM permissions may enable an identity to modify security controls, change permissions or interact with sensitive resources. The exact attack path depends on the permitted actions, resource conditions, trust relationships and the rest of the environment.
+
 
 Results and evidence
 Excessive-permission analysis
