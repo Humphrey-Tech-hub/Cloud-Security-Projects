@@ -1,0 +1,37 @@
+{
+    "eventVersion": "1.11",
+    "userIdentity": {
+        "type": "Root",
+        "principalId": "205930xxxxxx",
+        "arn": "arn:aws:iam::205930xxxxxx:root",
+        "accountId": "205930xxxxxx",
+        "accessKeyId": ""
+    },
+    "eventTime": "2026-12-30T03:40:08Z",
+    "eventSource": "signin.amazonaws.com",
+    "eventName": "ConsoleLogin",
+    "awsRegion": "us-east-1",
+    "sourceIPAddress": "xxx.250.xxx.149",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "requestParameters": null,
+    "responseElements": {
+        "ConsoleLogin": "Success"
+    },
+    "additionalEventData": {
+        "LoginTo": "https://us-east-1.console.aws.amazon.com/<SNIP>",
+        "MobileVersion": "No",
+        "MFAIdentifier": "arn:aws:iam::205930xxxxxx:mfa/Authapp",
+        "MFAUsed": "Yes"
+    },
+    "eventID": "a2a40060-e768-4cfe-8<SNIP>",
+    "readOnly": false,
+    "eventType": "AwsConsoleSignIn",
+    "managementEvent": true,
+    "recipientAccountId": "205930xxxxxx",
+    "eventCategory": "Management",
+    "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "signin.aws.amazon.com"
+    }
+}
